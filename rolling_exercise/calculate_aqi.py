@@ -1,5 +1,5 @@
-def calculate_aqi(pm25, no2, co2):
-    pm25_breakpoints = [
+def calculate_aqi(pm25: int, no2: int, co2: int):
+    pm25_breakpoints:  list[tuple[float,float,int,int]] = [
         (0, 12, 0, 50),
         (12.1, 35.4, 51, 100),
         (35.5, 55.4, 101, 150),
@@ -8,7 +8,7 @@ def calculate_aqi(pm25, no2, co2):
         (250.5, 500.4, 301, 500),
     ]
 
-    no2_breakpoints = [
+    no2_breakpoints: list[tuple[float,float,int,int]]  = [
         (0, 53, 0, 50),
         (54, 100, 51, 100),
         (101, 360, 101, 150),
@@ -17,7 +17,7 @@ def calculate_aqi(pm25, no2, co2):
         (1250, 2049, 301, 500),
     ]
 
-    co2_breakpoints = [
+    co2_breakpoints:  list[tuple[float,float,int,int]] = [
         (0, 5, 0, 50),
         (5.1, 15, 51, 100),
         (15.1, 30, 101, 150),
@@ -26,7 +26,7 @@ def calculate_aqi(pm25, no2, co2):
         (100.1, 200, 301, 500),
     ]
 
-    def calculate_sub_index(value, breakpoints):
+    def calculate_sub_index(value: int, breakpoints: list[tuple[float,float,int,int]] ):
         for lower, upper, aqi_lower, aqi_upper in breakpoints:
             if lower <= value <= upper:
                 return aqi_lower + (value - lower) * (aqi_upper - aqi_lower) / (upper - lower)
